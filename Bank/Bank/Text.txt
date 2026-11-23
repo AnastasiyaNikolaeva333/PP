@@ -1,0 +1,9 @@
+cd C:\Users\User\Desktop\Study\ПП\Bank
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+build\Release\bank.exe --mode single --seconds 3 --quiet
+build\Release\bank.exe --mode parallel --seconds 3 --quiet
+build\Release\bank.exe --mode single --seconds 1
+build\Release\bank.exe --mode parallel --seconds 1
+build\Release\bank.exe --mode parallel --seconds 3 --quiet
+build\Release\bank.exe --mode parallel --seconds 30 --quiet

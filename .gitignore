@@ -1,0 +1,35 @@
+# Директории сборки
+build/
+out/
+x64/
+Debug/
+Release/
+
+# Visual Studio
+*.sln
+*.slnx
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+.vs/
+
+# CMake
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+CTestTestfile.cmake
+Makefile
+CMakeSettings.json
+
+# Бинарные файлы и результаты
+*.exe
+*.dll
+*.so
+*.dylib
+*.bmp
+*.png
+*.xlsx
+*.csv
+
+# Прочее
+*.log
