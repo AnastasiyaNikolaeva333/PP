@@ -1,1 +1,1 @@
-# PP
+# PP - Parallel programming(Параллельное программирование)
