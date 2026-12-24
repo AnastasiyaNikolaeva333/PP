@@ -33,3 +33,6 @@ CMakeSettings.json
 
 # Прочее
 *.log
+# Local dependencies / downloaded archives
+boost_1_92_0/
+parallel-programming-lab04-main/

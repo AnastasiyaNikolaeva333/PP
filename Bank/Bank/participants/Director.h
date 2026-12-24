@@ -16,9 +16,8 @@ public:
 	void Step() override
 	{
 		int salary = 100;
-		if (m_bank->TryWithdrawMoney(m_account, salary))
+		if (m_bank->TrySendMoney(m_account, m_fatherAccount, salary))
 		{
-			m_bank->DepositMoney(m_fatherAccount, 100);
 			Say(m_quiet, m_name + " pays the father a salary of " + std::to_string(salary) + " rubles");
 		}
 	}

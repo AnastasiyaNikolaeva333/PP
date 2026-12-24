@@ -1,4 +1,4 @@
-cd C:\Users\User\Desktop\Study\ПП\Bank
+cd C:\Users\User\Desktop\Study\ПП\PP\Bank
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 build\Release\bank.exe --mode single --seconds 3 --quiet

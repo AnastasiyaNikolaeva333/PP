@@ -2,6 +2,7 @@
 
 #include <atomic>
 #include <mutex>
+#include <shared_mutex>
 #include <stdexcept>
 #include <unordered_map>
 
@@ -30,10 +31,21 @@ public:
 	Money GetCash() const;
 	unsigned long long GetOperationsCount() const;
 
+	void SendMoney(AccountId from, AccountId to, Money amount); // не хватает денег — BankOperationError
+	[[nodiscard]] bool TrySendMoney(AccountId from, AccountId to, Money amount); // не хватает денег — false
+
 private:
-	mutable std::mutex m_mutex;
+	struct AccountData
+	{
+		mutable std::mutex mutex;
+		Money balance = 0;
+	};
+
+	mutable std::shared_mutex m_accountMutex;
+	mutable std::mutex m_cashMutex;
+
 	AccountId m_nextId = 1;
 	Money m_cash;
-	std::unordered_map<AccountId, Money> m_accounts;
+	std::unordered_map<AccountId, AccountData> m_accounts;
 	std::atomic<unsigned long long> m_countOperations{ 0 };
 };

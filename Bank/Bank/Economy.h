@@ -5,8 +5,8 @@
 #include <vector>
 
 #include "Bank.h"
-#include "Participant.h"
 #include "Wallet.h"
+#include "participants/Participant.h"
 
 class Economy
 {

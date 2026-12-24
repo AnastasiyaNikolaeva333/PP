@@ -26,9 +26,8 @@ public:
 		}
 
 		int electricityBill = 25;
-		if (m_wallet->TryTakeMoney(electricityBill))
+		if (m_bank->TrySendMoney(m_account, m_directorAccount, electricityBill))
 		{
-			m_bank->DepositMoney(m_directorAccount, electricityBill);
 			Say(m_quiet, m_name + " pays " + std::to_string(electricityBill) + " rubles for electricity to the director.");
 		}
 
@@ -44,7 +43,7 @@ public:
 			m_daughterWallet->Put(moneyDaughter);
 			Say(m_quiet, m_name + " transferred " + std::to_string(moneyMother) + " rubles to his wife");
 			Say(m_quiet, m_name + " transferred " + std::to_string(moneySon) + " rubles to his son");
-			Say(m_quiet, m_name + " transferred " + std::to_string(moneySon) + " rubles to his daughter");
+			Say(m_quiet, m_name + " transferred " + std::to_string(moneyDaughter) + " rubles to his daughter");
 		}
 	}
 

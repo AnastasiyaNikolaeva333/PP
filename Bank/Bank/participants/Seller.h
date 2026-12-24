@@ -15,10 +15,9 @@ public:
 
 	void Step() override
 	{
-		int electricityBill = 405;
-		if (m_bank->TryWithdrawMoney(m_account, 1))
+		int electricityBill = 125;
+		if (m_bank->TrySendMoney(m_account, m_directorAccount, electricityBill))
 		{
-			m_bank->DepositMoney(m_directorAccount, 1);
 			Say(m_quiet, m_name + " pays " + std::to_string(electricityBill) + " rubles for electricity to the director.");
 		}
 	}

@@ -4,11 +4,11 @@
 #include <iostream>
 #include <thread>
 
-#include "Child.h"
-#include "Director.h"
-#include "Father.h"
-#include "Mother.h"
-#include "Seller.h"
+#include "participants/Child.h"
+#include "participants/Director.h"
+#include "participants/Father.h"
+#include "participants/Mother.h"
+#include "participants/Seller.h"
 
 extern std::atomic<bool> g_stop;
 
